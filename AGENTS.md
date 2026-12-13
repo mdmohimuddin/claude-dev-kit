@@ -30,6 +30,9 @@ structure**: ask the owner for it (the extension's "⬇ Page structure" button),
 `page-structures/`, and make the test page from it. Pages draw tables with custom components (kat-table, shadow DOM) and
 cells without spaces between them — never assume a plain `<table>`.
 
+## 4b. UI
+New or changed pages follow `docs/ui.md` (Tabler components, one page at a time, keep ids the JS uses, same look on every platform).
+
 ## 5. Safety (never)
 See `docs/constitution.md`. In short: never press a final Submit / List / Pay / Confirm on someone's account; never put
 secrets in pages, zips or the repo; never invent data; never delete the owner's data without the bin (7 days); no CAPTCHA bypass.

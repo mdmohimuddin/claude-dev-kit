@@ -34,6 +34,7 @@ Then tell your agent: **"Follow AGENTS.md from claude-dev-kit."**
 - `specs/_template/` — `spec.md`, `plan.md`, `tasks.md`, `checklist.md` (copy per feature).
 - `docs/constitution.md` — the project's standing rules (what the tool must never do). Edit it for your project.
 - `docs/parity.md` — the feature × platform table to keep every platform in step.
+- `docs/ui.md` — the UI look (Tabler, MIT) and how pages are moved to it.
 - `docs/token-saving.md` — how to ask so the agent spends less.
 - `tools/codemap.py` — the code map (files, functions, message handlers / senders, shared objects, alarms, stored keys, platform parity).
 - `tools/redact.py` — takes personal data out of a saved page before it goes into a public repo.
