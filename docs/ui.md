@@ -15,3 +15,11 @@ https://docs.tabler.io/llms.txt and any docs page + `.md` (e.g. https://docs.tab
   profit green / loss red.
 - Long work: Tabler `progress` + the existing ⏳ Working card; never block the page.
 - Same look on every platform page (Amazon / eBay / Shopify / Walmart) — parity applies to UI too.
+
+## Motion (the "feel") — `extension/ui/motion.css` + `ui/motion.js` + `vendor/auto-animate/`
+Fast and purposeful (120–320 ms, ease-out), never decoration that slows work; everything stops for prefers-reduced-motion.
+- Page load: cards fade up, staggered 40 ms. Data still loading: `.t-skel` shimmer instead of an empty box or "0".
+- Buttons press (scale .97); a working button shows a spinner (`aria-busy`), the ⏳ Working card slides in.
+- Lists / table rows that are added, removed, filtered or re-sorted move smoothly: `autoAnimate(tbody)` (load `vendor/auto-animate/global.js` as a module).
+- Numbers that change (profit, totals, counts): `TrovaMotion.countUp(el, value)`; a cell updated by a check: `TrovaMotion.flash(td)`.
+- Tabs / filters switch without a jump (keep the table height while it reloads). Progress bars glide.
