@@ -33,6 +33,7 @@ def main():
     s = re.sub(r'\b\d{2}-\d{5}-\d{5}\b', fake, s)              # eBay order
     s = re.sub(r'\b\d{13,20}\b', fake, s)                       # AliExpress / Shopify / tracking numbers
     s = re.sub(r'[\w.+-]+@[\w-]+\.[\w.-]+', 'buyer@example.com', s)
+    s = re.sub(r'(?<![\w£$€.])\+\d{1,3}[\s-]?\d[\d\s().-]{6,}\d(?![\d.,])', '+44 7700 900000', s)   # +44 7… / +1 585-434-…
     s = re.sub(r'(?<![\w£$€.-])(?:\+\d{1,3}[\s-]?|0)\d[\d ()]{7,}\d(?![\d.,-])', '+44 7700 900000', s)   # (+44… / 07…; not order numbers)
     s = re.sub(r'\b[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}\b', 'AB1 2CD', s)
     for t in a.also:
