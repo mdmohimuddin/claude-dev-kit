@@ -27,7 +27,8 @@ RE_FUNC = re.compile(r'^\s{0,4}(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(',
 RE_CONSTFN = re.compile(r'^\s{0,4}const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>', re.M)
 RE_PYDEF = re.compile(r'^(?:async\s+)?def\s+([A-Za-z_]\w*)\s*\(|^class\s+([A-Za-z_]\w*)', re.M)
 RE_CASE = re.compile(r"case\s+'([A-Z][A-Z0-9_]{2,})'")
-RE_TYPEEQ = re.compile(r"(?:m|msg|message)\.type\s*===?\s*'([A-Z][A-Z0-9_]{2,})'")
+RE_TYPEEQ = re.compile(r"(?:m|msg|message)\.type\s*!?===?\s*'([A-Z][A-Z0-9_]{2,})'")
+RE_MAPKEY = re.compile(r"\b([A-Z][A-Z0-9]*_[A-Z0-9_]{2,}):\s*(?:async\s*)?\(")   # handler maps: { LISTED_FIND: () => … }
 RE_SEND = re.compile(r"type:\s*'([A-Z][A-Z0-9_]{2,})'")
 RE_GLOBAL = re.compile(r"(?:self|global|window)\.(__[A-Za-z]\w*|[A-Z][A-Z0-9_]{3,})\s*=\s*")
 RE_ALARM = re.compile(r"alarms\.create\(\s*'([^']+)'")
@@ -78,7 +79,7 @@ def main():
         if m:
             head = re.sub(r'\s+', ' ', m.group(1)).strip()[:140]
         info[rel] = {'lines': lines, 'funcs': seen, 'about': head}
-        for t in set(RE_CASE.findall(s)) | set(RE_TYPEEQ.findall(s)):
+        for t in set(RE_CASE.findall(s)) | set(RE_TYPEEQ.findall(s)) | set(RE_MAPKEY.findall(s)):
             handles[t].add(rel)
         for t in set(RE_SEND.findall(s)):
             sends[t].add(rel)
